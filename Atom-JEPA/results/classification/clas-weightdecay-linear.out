@@ -1,0 +1,143 @@
+Sun Nov 22 13:38:03 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.196.07             Driver Version: 580.196.07     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla V100-SXM2-32GB           On  |   00000000:16:00.0 Off |                    0 |
+| N/A   55C    P0             55W /  300W |       0MiB /  32768MiB |      0%   E. Process |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+2.6.0+cu124 12.4
+[2026-11-22 13:38:14,940][httpx2][INFO] - HTTP Request: HEAD https://huggingface.co/atom-jepa/atom-jepa/resolve/main/molecules/config.json "HTTP/1.1 307 Temporary Redirect"
+[2026-11-22 13:38:14,941][huggingface_hub.utils._http][WARNING] - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-11-22 13:38:14,959][httpx2][INFO] - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/atom-jepa/atom-jepa/bf14d025fc864d689dbad1ac9c55b8b7054af11e/molecules%2Fconfig.json?%2Fatom-jepa%2Fatom-jepa%2Fresolve%2Fmain%2Fmolecules%2Fconfig.json=&etag=%226cb64adb26de2e2cb428cebafd2d190e5456b443%22 "HTTP/1.1 200 OK"
+[2026-11-22 13:38:15,093][httpx2][INFO] - HTTP Request: HEAD https://huggingface.co/atom-jepa/atom-jepa/resolve/main/molecules/model.safetensors "HTTP/1.1 302 Found"
+[atom-jepa] molecules: device=cuda, precision=fp32, cuequivariance=off, compile=off
+  we recommend compile=True for larger jobs
+{"epoch": 1, "train_loss": 0.5329680174915552, "CYP2D6_is_TDI": {"MCC": 0.0, "AUROC": 0.5381617716947058, "AP": 0.3285834658032681, "n": 230, "positive_fraction": 0.27391304347826084}, "CYP3A4_is_TDI": {"MCC": 0.0, "AUROC": 0.7414648060382658, "AP": 0.3794723334210113, "n": 530, "positive_fraction": 0.2037735849056604}, "macro_MCC": 0.0}
+{"epoch": 2, "train_loss": 0.4823259658958764, "CYP2D6_is_TDI": {"MCC": 0.0, "AUROC": 0.5483319076133447, "AP": 0.33143492297989485, "n": 230, "positive_fraction": 0.27391304347826084}, "CYP3A4_is_TDI": {"MCC": 0.0, "AUROC": 0.7535545023696683, "AP": 0.3968548496094183, "n": 530, "positive_fraction": 0.2037735849056604}, "macro_MCC": 0.0}
+{"epoch": 3, "train_loss": 0.46051937564307804, "CYP2D6_is_TDI": {"MCC": 0.0, "AUROC": 0.6160060830719513, "AP": 0.38943853283176577, "n": 230, "positive_fraction": 0.27391304347826084}, "CYP3A4_is_TDI": {"MCC": 0.26801420400353465, "AUROC": 0.7752325785501141, "AP": 0.45078247323870985, "n": 530, "positive_fraction": 0.2037735849056604}, "macro_MCC": 0.13400710200176733}
+{"epoch": 4, "train_loss": 0.419214397888004, "CYP2D6_is_TDI": {"MCC": 0.0, "AUROC": 0.6256059309951524, "AP": 0.4064003059104367, "n": 230, "positive_fraction": 0.27391304347826084}, "CYP3A4_is_TDI": {"MCC": 0.2845828699697136, "AUROC": 0.765666140073723, "AP": 0.45147825897576704, "n": 530, "positive_fraction": 0.2037735849056604}, "macro_MCC": 0.1422914349848568}
+{"epoch": 5, "train_loss": 0.4070569700612463, "CYP2D6_is_TDI": {"MCC": 0.0, "AUROC": 0.5996578272027373, "AP": 0.3725998884549878, "n": 230, "positive_fraction": 0.27391304347826084}, "CYP3A4_is_TDI": {"MCC": 0.32460103924778844, "AUROC": 0.777141477970862, "AP": 0.45772097615887436, "n": 530, "positive_fraction": 0.2037735849056604}, "macro_MCC": 0.16230051962389422}
+{"epoch": 6, "train_loss": 0.3677414733647403, "CYP2D6_is_TDI": {"MCC": 0.0, "AUROC": 0.5720939074232487, "AP": 0.3655820746000256, "n": 230, "positive_fraction": 0.27391304347826084}, "CYP3A4_is_TDI": {"MCC": 0.23825586374853497, "AUROC": 0.7468404423380727, "AP": 0.4153833438100657, "n": 530, "positive_fraction": 0.2037735849056604}, "macro_MCC": 0.11912793187426748}
+{"epoch": 7, "train_loss": 0.33341217687040564, "CYP2D6_is_TDI": {"MCC": 0.10724181977192264, "AUROC": 0.5681969394544245, "AP": 0.3859845157005981, "n": 230, "positive_fraction": 0.27391304347826084}, "CYP3A4_is_TDI": {"MCC": 0.3462701883989841, "AUROC": 0.7786115499385642, "AP": 0.42370417878075195, "n": 530, "positive_fraction": 0.2037735849056604}, "macro_MCC": 0.22675600408545338}
+{"epoch": 8, "train_loss": 0.3123701596712041, "CYP2D6_is_TDI": {"MCC": 0.09623727994926506, "AUROC": 0.6243703070050375, "AP": 0.4109283263133, "n": 230, "positive_fraction": 0.27391304347826084}, "CYP3A4_is_TDI": {"MCC": 0.27967508718666084, "AUROC": 0.7611462173073548, "AP": 0.4207395935869278, "n": 530, "positive_fraction": 0.2037735849056604}, "macro_MCC": 0.18795618356796295}
+{"epoch": 9, "train_loss": 0.2900287607065983, "CYP2D6_is_TDI": {"MCC": 0.21146839417883626, "AUROC": 0.6172417070620664, "AP": 0.40910908683196084, "n": 230, "positive_fraction": 0.27391304347826084}, "CYP3A4_is_TDI": {"MCC": 0.3012900729160138, "AUROC": 0.7817930489731437, "AP": 0.42473615735903136, "n": 530, "positive_fraction": 0.2037735849056604}, "macro_MCC": 0.25637923354742503}
+{"epoch": 10, "train_loss": 0.27642067089107697, "CYP2D6_is_TDI": {"MCC": 0.2492065187717277, "AUROC": 0.6338751069289993, "AP": 0.43503657674890983, "n": 230, "positive_fraction": 0.27391304347826084}, "CYP3A4_is_TDI": {"MCC": 0.25861216502709383, "AUROC": 0.7510970686326136, "AP": 0.40951791199199067, "n": 530, "positive_fraction": 0.2037735849056604}, "macro_MCC": 0.2539093418994108}
+{"epoch": 11, "train_loss": 0.23331411907281507, "CYP2D6_is_TDI": {"MCC": 0.21436626551136825, "AUROC": 0.6298830909609353, "AP": 0.4414975831775817, "n": 230, "positive_fraction": 0.27391304347826084}, "CYP3A4_is_TDI": {"MCC": 0.3170483101285511, "AUROC": 0.7624956117254695, "AP": 0.41274794125269176, "n": 530, "positive_fraction": 0.2037735849056604}, "macro_MCC": 0.26570728781995967}
+{"epoch": 12, "train_loss": 0.20074989045441505, "CYP2D6_is_TDI": {"MCC": 0.20724925681410797, "AUROC": 0.606216139150271, "AP": 0.38894418932430186, "n": 230, "positive_fraction": 0.27391304347826084}, "CYP3A4_is_TDI": {"MCC": 0.214850322262534, "AUROC": 0.7575917149376865, "AP": 0.39870832618089447, "n": 530, "positive_fraction": 0.2037735849056604}, "macro_MCC": 0.211049789538321}
+{"epoch": 13, "train_loss": 0.18769699839211199, "CYP2D6_is_TDI": {"MCC": 0.11416376305534909, "AUROC": 0.6376770268985837, "AP": 0.4141721712044965, "n": 230, "positive_fraction": 0.27391304347826084}, "CYP3A4_is_TDI": {"MCC": 0.2563518211234121, "AUROC": 0.7552659294365455, "AP": 0.4107325569912309, "n": 530, "positive_fraction": 0.2037735849056604}, "macro_MCC": 0.1852577920893806}
+{"epoch": 14, "train_loss": 0.16583320389582876, "CYP2D6_is_TDI": {"MCC": 0.16137747098922456, "AUROC": 0.6106833951145328, "AP": 0.385938705709638, "n": 230, "positive_fraction": 0.27391304347826084}, "CYP3A4_is_TDI": {"MCC": 0.22924855081646384, "AUROC": 0.7673446550816219, "AP": 0.3968369309170883, "n": 530, "positive_fraction": 0.2037735849056604}, "macro_MCC": 0.1953130109028442}
+{"epoch": 15, "train_loss": 0.17151189245862003, "CYP2D6_is_TDI": {"MCC": 0.15019746019921582, "AUROC": 0.549995247600038, "AP": 0.3446550932529976, "n": 230, "positive_fraction": 0.27391304347826084}, "CYP3A4_is_TDI": {"MCC": 0.24986579286537525, "AUROC": 0.7645251886958049, "AP": 0.4094285250592322, "n": 530, "positive_fraction": 0.2037735849056604}, "macro_MCC": 0.20003162653229553}
+{"epoch": 16, "train_loss": 0.15499539013044003, "CYP2D6_is_TDI": {"MCC": 0.21856185076717666, "AUROC": 0.5894876912840985, "AP": 0.38708861652795346, "n": 230, "positive_fraction": 0.27391304347826084}, "CYP3A4_is_TDI": {"MCC": 0.19231718968700062, "AUROC": 0.7562752325785501, "AP": 0.3804603983300252, "n": 530, "positive_fraction": 0.2037735849056604}, "macro_MCC": 0.20543952022708864}
+{"epoch": 17, "train_loss": 0.1882173723842697, "CYP2D6_is_TDI": {"MCC": 0.15008060272576826, "AUROC": 0.5965687672274498, "AP": 0.4023085956926571, "n": 230, "positive_fraction": 0.27391304347826084}, "CYP3A4_is_TDI": {"MCC": 0.2791707494633767, "AUROC": 0.7627369668246445, "AP": 0.39859556525041484, "n": 530, "positive_fraction": 0.2037735849056604}, "macro_MCC": 0.2146256760945725}
+{"epoch": 18, "train_loss": 0.12919138246263875, "CYP2D6_is_TDI": {"MCC": 0.1555808329902673, "AUROC": 0.6031270791749834, "AP": 0.4062821702667766, "n": 230, "positive_fraction": 0.27391304347826084}, "CYP3A4_is_TDI": {"MCC": 0.2706842788758222, "AUROC": 0.764700719677023, "AP": 0.4111398326334817, "n": 530, "positive_fraction": 0.2037735849056604}, "macro_MCC": 0.21313255593304475}
+{"epoch": 19, "train_loss": 0.11903621845993348, "CYP2D6_is_TDI": {"MCC": 0.1883791890574763, "AUROC": 0.5729493394164052, "AP": 0.3606656384455281, "n": 230, "positive_fraction": 0.27391304347826084}, "CYP3A4_is_TDI": {"MCC": 0.27270764502137185, "AUROC": 0.7517882218711602, "AP": 0.4204311716947922, "n": 530, "positive_fraction": 0.2037735849056604}, "macro_MCC": 0.23054341703942408}
+{"epoch": 20, "train_loss": 0.14071841457848894, "CYP2D6_is_TDI": {"MCC": 0.2553440996664945, "AUROC": 0.5855431993156545, "AP": 0.36868207551758286, "n": 230, "positive_fraction": 0.27391304347826084}, "CYP3A4_is_TDI": {"MCC": 0.18277231909541605, "AUROC": 0.7286729857819905, "AP": 0.3706371868027663, "n": 530, "positive_fraction": 0.2037735849056604}, "macro_MCC": 0.21905820938095527}
+Best epoch: 11
+Validation completed. Test evaluation skipped.
+=================================
+TRAINING CONFIGURATION
+Model: atom_jepa
+Task: classification
+Overrides: model.freeze_encoder=false train.weight_decay=1e-3 train.epochs=20 train.batch_size=8
+=================================
+
+------------------------------------------------------------
+Sender: LSF System <lsfadmin@hpc.dtu.dk>
+Subject: Job 30226930: <cyp_finetune> in cluster <dcc> Done
+
+Job <cyp_finetune> was submitted from host <hpclogin1> by user <s262983> in cluster <dcc> at Sun Nov 22 13:06:08 2026
+Job was executed on host(s) <4*n-62-20-10>, in queue <gpuv100>, as user <s262983> in cluster <dcc> at Sun Nov 22 13:38:01 2026
+</zhome/e5/5/233066> was used as the home directory.
+</zhome/e5/5/233066/02456-cyp-inhibition/02456-cyp-inhibition-G64-main> was used as the working directory.
+Started at Sun Nov 22 13:38:01 2026
+Terminated at Sun Nov 22 15:09:00 2026
+Results reported at Sun Nov 22 15:09:00 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -q gpuv100
+#BSUB -J cyp_finetune
+#BSUB -n 4
+#BSUB -R "span[hosts=1]"
+#BSUB -R "rusage[mem=8GB]"
+#BSUB -gpu "num=1:mode=exclusive_process"
+#BSUB -W 04:00
+#BSUB -o outputs/cyp_%J.out
+#BSUB -e outputs/cyp_%J.err
+set -euo pipefail
+
+# Choose the model and task at submission (LSF only passes variables given with -env):
+#   bsub -env "MODEL=morgan_mlp, TASK=classification" < finetune.sh
+# MODEL: atom_jepa | morgan_mlp | rdkit_mlp | morgan_rdkit_mlp | morgan_rdkit_lgbm (see conf/model/)
+# TASK: regression | classification
+# OVERRIDES: extra Hydra overrides separated by spaces, e.g. OVERRIDES="train.epochs=50"
+MODEL="${MODEL:-atom_jepa}"
+TASK="${TASK:-regression}"
+OVERRIDES="${OVERRIDES:-}"
+
+# Submit from the starter directory. Set up this venv BEFORE submitting.
+cd "${LS_SUBCWD:?Submit using bsub from the starter directory}"
+source "${CYP_VENV:-$PWD/.venv}/bin/activate"
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+# Keep Hugging Face cache consistent with the pre-download command in README.
+export HF_HOME="${HF_HOME:-$PWD/.hf_cache}"
+[[ -f "conf/model/$MODEL.yaml" ]] || { echo "Unknown MODEL=$MODEL" >&2; exit 2; }
+case "$TASK" in regression|classification) ;; *) echo "Invalid TASK=$TASK" >&2; exit 2;; esac
+nvidia-smi
+python -c 'import torch; assert torch.cuda.is_available(), "CUDA-enabled PyTorch/GPU required"; print(torch.__version__, torch.version.cuda)'
+
+# Data must be prepared first with: bsub < prepare_data.sh
+for f in train val test; do
+    [[ -f "data/$TASK/$f.csv" ]] || { echo "Missing data/$TASK/$f.csv; run prepare_data.sh first" >&2; exit 2; }
+done
+# Results go to runs/<task>/<model>/<timestamp>/ (set in conf/config.yaml).
+python -u finetune.py model="$MODEL" task="$TASK" seed=42 device=cuda $OVERRIDES
+
+echo "================================="
+echo "TRAINING CONFIGURATION"
+echo "Model: $MODEL"
+echo "Task: $TASK"
+echo "Overrides: $OVERRIDES"
+echo "================================="
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   6986.00 sec.
+    Max Memory :                                 1363 MB
+    Average Memory :                             1306.50 MB
+    Total Requested Memory :                     32768.00 MB
+    Delta Memory :                               31405.00 MB
+    Max Swap :                                   -
+    Max Processes :                              4
+    Max Threads :                                11
+    Run time :                                   5459 sec.
+    Turnaround time :                            7372 sec.
+
+The output (if any) is above this job summary.
+
+
+
+PS:
+
+Read file <outputs/cyp_30226930.err> for stderr output of this job.
+
