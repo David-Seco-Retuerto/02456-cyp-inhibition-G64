@@ -1,0 +1,143 @@
+Sun Nov 22 11:11:03 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.196.07             Driver Version: 580.196.07     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla V100-SXM2-32GB           On  |   00000000:3A:00.0 Off |                    0 |
+| N/A   30C    P0             43W /  300W |       0MiB /  32768MiB |      0%   E. Process |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+2.6.0+cu124 12.4
+[2026-11-22 11:11:21,829][httpx2][INFO] - HTTP Request: HEAD https://huggingface.co/atom-jepa/atom-jepa/resolve/main/molecules/config.json "HTTP/1.1 307 Temporary Redirect"
+[2026-11-22 11:11:21,830][huggingface_hub.utils._http][WARNING] - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-11-22 11:11:21,847][httpx2][INFO] - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/atom-jepa/atom-jepa/bf14d025fc864d689dbad1ac9c55b8b7054af11e/molecules%2Fconfig.json?%2Fatom-jepa%2Fatom-jepa%2Fresolve%2Fmain%2Fmolecules%2Fconfig.json=&etag=%226cb64adb26de2e2cb428cebafd2d190e5456b443%22 "HTTP/1.1 200 OK"
+[2026-11-22 11:11:21,976][httpx2][INFO] - HTTP Request: HEAD https://huggingface.co/atom-jepa/atom-jepa/resolve/main/molecules/model.safetensors "HTTP/1.1 302 Found"
+[atom-jepa] molecules: device=cuda, precision=fp32, cuequivariance=off, compile=off
+  we recommend compile=True for larger jobs
+{"epoch": 1, "train_loss": 0.8947428929119279, "CYP1A2_pIC50_direct_inhibition": {"MAE": 0.8455792914570057, "R2": 0.06550809373339117, "ST-RAE": 1.1041120787242595, "n": 210}, "CYP2C9_pIC50_direct_inhibition": {"MAE": 0.5666138009564512, "R2": 0.30083382072253617, "ST-RAE": 0.8209146429313259, "n": 209}, "CYP2D6_pIC50_direct_inhibition": {"MAE": 0.6560512140717762, "R2": 0.06954800596953692, "ST-RAE": 0.9749216335413246, "n": 230}, "CYP3A4_pIC50_direct_inhibition": {"MAE": 0.6613904167430337, "R2": 0.4024344999322085, "ST-RAE": 0.6320718935504555, "n": 337}, "macro_ST-RAE": 0.8830050621868413}
+{"epoch": 2, "train_loss": 0.753840728574417, "CYP1A2_pIC50_direct_inhibition": {"MAE": 0.8426131695072748, "R2": 0.07989980275677266, "ST-RAE": 1.0914126640072888, "n": 210}, "CYP2C9_pIC50_direct_inhibition": {"MAE": 0.5068593280259146, "R2": 0.4205023255761552, "ST-RAE": 0.627827456891066, "n": 209}, "CYP2D6_pIC50_direct_inhibition": {"MAE": 0.6701735807368107, "R2": 0.08941741944771586, "ST-RAE": 0.998616340141277, "n": 230}, "CYP3A4_pIC50_direct_inhibition": {"MAE": 0.6275172872093715, "R2": 0.48162050401961076, "ST-RAE": 0.6343313072299065, "n": 337}, "macro_ST-RAE": 0.8380469420673845}
+{"epoch": 3, "train_loss": 0.6741654817266586, "CYP1A2_pIC50_direct_inhibition": {"MAE": 0.7347439611252604, "R2": 0.15797228633755056, "ST-RAE": 0.8649794015365284, "n": 210}, "CYP2C9_pIC50_direct_inhibition": {"MAE": 0.49386178941988385, "R2": 0.44825461859333426, "ST-RAE": 0.6268486028997189, "n": 209}, "CYP2D6_pIC50_direct_inhibition": {"MAE": 0.6648882958469556, "R2": 0.09917251216115064, "ST-RAE": 0.9842547159326036, "n": 230}, "CYP3A4_pIC50_direct_inhibition": {"MAE": 0.6892759107435067, "R2": 0.3816479769938247, "ST-RAE": 0.8155204011679461, "n": 337}, "macro_ST-RAE": 0.8229007803841992}
+{"epoch": 4, "train_loss": 0.6244084825365911, "CYP1A2_pIC50_direct_inhibition": {"MAE": 0.7619625004500366, "R2": 0.1781192331958621, "ST-RAE": 0.9404426235298308, "n": 210}, "CYP2C9_pIC50_direct_inhibition": {"MAE": 0.4775018346557021, "R2": 0.4709509821740676, "ST-RAE": 0.5573427818887716, "n": 209}, "CYP2D6_pIC50_direct_inhibition": {"MAE": 0.6528937510241785, "R2": 0.13082491405976504, "ST-RAE": 0.9636415471777329, "n": 230}, "CYP3A4_pIC50_direct_inhibition": {"MAE": 0.5654555461474976, "R2": 0.5429622571307989, "ST-RAE": 0.479633508578889, "n": 337}, "macro_ST-RAE": 0.7352651152938061}
+{"epoch": 5, "train_loss": 0.577444661823684, "CYP1A2_pIC50_direct_inhibition": {"MAE": 0.7887419949330614, "R2": 0.1530674123653396, "ST-RAE": 0.9876802634209754, "n": 210}, "CYP2C9_pIC50_direct_inhibition": {"MAE": 0.4606216726418556, "R2": 0.4958262802307163, "ST-RAE": 0.5320501724306571, "n": 209}, "CYP2D6_pIC50_direct_inhibition": {"MAE": 0.6494273605654102, "R2": 0.1314332074385831, "ST-RAE": 0.9627779279671946, "n": 230}, "CYP3A4_pIC50_direct_inhibition": {"MAE": 0.5478072569544562, "R2": 0.5616194524414193, "ST-RAE": 0.5268896547907679, "n": 337}, "macro_ST-RAE": 0.7523495046523988}
+{"epoch": 6, "train_loss": 0.5438775464133303, "CYP1A2_pIC50_direct_inhibition": {"MAE": 0.7370623658485828, "R2": 0.18018271784212936, "ST-RAE": 0.8939761675423811, "n": 210}, "CYP2C9_pIC50_direct_inhibition": {"MAE": 0.47064807864276326, "R2": 0.5139754871742961, "ST-RAE": 0.6139134644835644, "n": 209}, "CYP2D6_pIC50_direct_inhibition": {"MAE": 0.6302005005902227, "R2": 0.16349707313882145, "ST-RAE": 0.9111276949698089, "n": 230}, "CYP3A4_pIC50_direct_inhibition": {"MAE": 0.5475863974541273, "R2": 0.5551021451612277, "ST-RAE": 0.5148533817862663, "n": 337}, "macro_ST-RAE": 0.7334676771955051}
+{"epoch": 7, "train_loss": 0.51195738447597, "CYP1A2_pIC50_direct_inhibition": {"MAE": 0.7488530618752889, "R2": 0.18295478676418608, "ST-RAE": 0.922549744937961, "n": 210}, "CYP2C9_pIC50_direct_inhibition": {"MAE": 0.45767241084689875, "R2": 0.5250144780316972, "ST-RAE": 0.5403837129508532, "n": 209}, "CYP2D6_pIC50_direct_inhibition": {"MAE": 0.7005039907228924, "R2": 0.09062146389937631, "ST-RAE": 1.0728678411914294, "n": 230}, "CYP3A4_pIC50_direct_inhibition": {"MAE": 0.5685711128555213, "R2": 0.5490727279412866, "ST-RAE": 0.5726245029530331, "n": 337}, "macro_ST-RAE": 0.7771064505083192}
+{"epoch": 8, "train_loss": 0.4798622451755626, "CYP1A2_pIC50_direct_inhibition": {"MAE": 0.7504250786538662, "R2": 0.17202888826095375, "ST-RAE": 0.9000706730807936, "n": 210}, "CYP2C9_pIC50_direct_inhibition": {"MAE": 0.4616792712597563, "R2": 0.5152722835957876, "ST-RAE": 0.6068815084329526, "n": 209}, "CYP2D6_pIC50_direct_inhibition": {"MAE": 0.6504329396667529, "R2": 0.16356678086262355, "ST-RAE": 0.9605123834215514, "n": 230}, "CYP3A4_pIC50_direct_inhibition": {"MAE": 0.5723787191119591, "R2": 0.5366035513537595, "ST-RAE": 0.5939331068118926, "n": 337}, "macro_ST-RAE": 0.7653494179367976}
+{"epoch": 9, "train_loss": 0.45286838138189295, "CYP1A2_pIC50_direct_inhibition": {"MAE": 0.7794085192546916, "R2": 0.18933743647737833, "ST-RAE": 0.9891653561671856, "n": 210}, "CYP2C9_pIC50_direct_inhibition": {"MAE": 0.45883448186010506, "R2": 0.5151202130170487, "ST-RAE": 0.5552270589859829, "n": 209}, "CYP2D6_pIC50_direct_inhibition": {"MAE": 0.6377827537150832, "R2": 0.1690550874601101, "ST-RAE": 0.9235801622875891, "n": 230}, "CYP3A4_pIC50_direct_inhibition": {"MAE": 0.5910519905778214, "R2": 0.5280054055418565, "ST-RAE": 0.6319223003651988, "n": 337}, "macro_ST-RAE": 0.7749737194514891}
+{"epoch": 10, "train_loss": 0.4251843969051954, "CYP1A2_pIC50_direct_inhibition": {"MAE": 0.7726672599347458, "R2": 0.17639940803476795, "ST-RAE": 0.9776039461213872, "n": 210}, "CYP2C9_pIC50_direct_inhibition": {"MAE": 0.45955509006613005, "R2": 0.5090200272694616, "ST-RAE": 0.5218358039627693, "n": 209}, "CYP2D6_pIC50_direct_inhibition": {"MAE": 0.7070079114815816, "R2": 0.09325443992115756, "ST-RAE": 1.0890124375671089, "n": 230}, "CYP3A4_pIC50_direct_inhibition": {"MAE": 0.5701442033131264, "R2": 0.537098215999584, "ST-RAE": 0.5232181419025935, "n": 337}, "macro_ST-RAE": 0.7779175823884648}
+{"epoch": 11, "train_loss": 0.404715089235921, "CYP1A2_pIC50_direct_inhibition": {"MAE": 0.7804585872234857, "R2": 0.1691359237022787, "ST-RAE": 0.9748285189834847, "n": 210}, "CYP2C9_pIC50_direct_inhibition": {"MAE": 0.47385525238242754, "R2": 0.4903106469074151, "ST-RAE": 0.5527647251907467, "n": 209}, "CYP2D6_pIC50_direct_inhibition": {"MAE": 0.648535677747936, "R2": 0.13804015585566431, "ST-RAE": 0.9527851207181072, "n": 230}, "CYP3A4_pIC50_direct_inhibition": {"MAE": 0.554921790189346, "R2": 0.5559822299105615, "ST-RAE": 0.503485089904116, "n": 337}, "macro_ST-RAE": 0.7459658636991137}
+{"epoch": 12, "train_loss": 0.38186600471404303, "CYP1A2_pIC50_direct_inhibition": {"MAE": 0.773684483857148, "R2": 0.13580368252498787, "ST-RAE": 0.9466253112200933, "n": 210}, "CYP2C9_pIC50_direct_inhibition": {"MAE": 0.44817792029487574, "R2": 0.5403485230791574, "ST-RAE": 0.5372431787492459, "n": 209}, "CYP2D6_pIC50_direct_inhibition": {"MAE": 0.6540512667967475, "R2": 0.11827973149180815, "ST-RAE": 0.9648089182873717, "n": 230}, "CYP3A4_pIC50_direct_inhibition": {"MAE": 0.5605957571655426, "R2": 0.5548653595008581, "ST-RAE": 0.4965424249255594, "n": 337}, "macro_ST-RAE": 0.7363049582955675}
+{"epoch": 13, "train_loss": 0.35220099962331924, "CYP1A2_pIC50_direct_inhibition": {"MAE": 0.7811034307068377, "R2": 0.12215541581316425, "ST-RAE": 0.9884069837848816, "n": 210}, "CYP2C9_pIC50_direct_inhibition": {"MAE": 0.4683638873855576, "R2": 0.47849791861753754, "ST-RAE": 0.5654151400827443, "n": 209}, "CYP2D6_pIC50_direct_inhibition": {"MAE": 0.6561446434123482, "R2": 0.16779114449766963, "ST-RAE": 0.9667606046424464, "n": 230}, "CYP3A4_pIC50_direct_inhibition": {"MAE": 0.5762382711196934, "R2": 0.5484218238450889, "ST-RAE": 0.5604222562199498, "n": 337}, "macro_ST-RAE": 0.7702512461825054}
+{"epoch": 14, "train_loss": 0.33210824393602306, "CYP1A2_pIC50_direct_inhibition": {"MAE": 0.7884188718835583, "R2": 0.10850059119178768, "ST-RAE": 0.9836481294157927, "n": 210}, "CYP2C9_pIC50_direct_inhibition": {"MAE": 0.45308555283445107, "R2": 0.5089372084868699, "ST-RAE": 0.5550026883653917, "n": 209}, "CYP2D6_pIC50_direct_inhibition": {"MAE": 0.6728027716677554, "R2": 0.08934765256720023, "ST-RAE": 1.0008378390101704, "n": 230}, "CYP3A4_pIC50_direct_inhibition": {"MAE": 0.5772161443697864, "R2": 0.5310821437815936, "ST-RAE": 0.5617531912093349, "n": 337}, "macro_ST-RAE": 0.7753104620001725}
+{"epoch": 15, "train_loss": 0.3113372567467647, "CYP1A2_pIC50_direct_inhibition": {"MAE": 0.7990177308403251, "R2": 0.09334923174543741, "ST-RAE": 0.9899409274986748, "n": 210}, "CYP2C9_pIC50_direct_inhibition": {"MAE": 0.46693071498754535, "R2": 0.4855298161165481, "ST-RAE": 0.5900386899231228, "n": 209}, "CYP2D6_pIC50_direct_inhibition": {"MAE": 0.6425336810462863, "R2": 0.15691473006882806, "ST-RAE": 0.9466745448309491, "n": 230}, "CYP3A4_pIC50_direct_inhibition": {"MAE": 0.5829609371956538, "R2": 0.516914299677061, "ST-RAE": 0.5588235616839919, "n": 337}, "macro_ST-RAE": 0.7713694309841846}
+{"epoch": 16, "train_loss": 0.2827740166703464, "CYP1A2_pIC50_direct_inhibition": {"MAE": 0.7967985018018648, "R2": 0.1250022657574119, "ST-RAE": 1.012080681582887, "n": 210}, "CYP2C9_pIC50_direct_inhibition": {"MAE": 0.4624504916464453, "R2": 0.4875693745770808, "ST-RAE": 0.5861629926474714, "n": 209}, "CYP2D6_pIC50_direct_inhibition": {"MAE": 0.6633590590100565, "R2": 0.12229173673986049, "ST-RAE": 0.9895002523658493, "n": 230}, "CYP3A4_pIC50_direct_inhibition": {"MAE": 0.587509237169062, "R2": 0.5214685629260822, "ST-RAE": 0.6037231423790411, "n": 337}, "macro_ST-RAE": 0.7978667672438122}
+{"epoch": 17, "train_loss": 0.26635286701081995, "CYP1A2_pIC50_direct_inhibition": {"MAE": 0.7927402499030861, "R2": 0.11196935778398964, "ST-RAE": 1.0052091370573908, "n": 210}, "CYP2C9_pIC50_direct_inhibition": {"MAE": 0.44922245403249467, "R2": 0.521676190283926, "ST-RAE": 0.5520068791993396, "n": 209}, "CYP2D6_pIC50_direct_inhibition": {"MAE": 0.680076689023739, "R2": 0.10813746318261719, "ST-RAE": 1.0304672734191986, "n": 230}, "CYP3A4_pIC50_direct_inhibition": {"MAE": 0.5901428942764962, "R2": 0.5315878159183829, "ST-RAE": 0.6122256136881449, "n": 337}, "macro_ST-RAE": 0.7999772258410184}
+{"epoch": 18, "train_loss": 0.2525926838116359, "CYP1A2_pIC50_direct_inhibition": {"MAE": 0.7957305366185733, "R2": 0.10736437652555686, "ST-RAE": 1.0053271937454096, "n": 210}, "CYP2C9_pIC50_direct_inhibition": {"MAE": 0.44728615320642673, "R2": 0.5120168690168752, "ST-RAE": 0.5483537979081116, "n": 209}, "CYP2D6_pIC50_direct_inhibition": {"MAE": 0.6586025131884771, "R2": 0.1623319307781984, "ST-RAE": 0.97531392531833, "n": 230}, "CYP3A4_pIC50_direct_inhibition": {"MAE": 0.5829684932154987, "R2": 0.5433273098680224, "ST-RAE": 0.5797933476258537, "n": 337}, "macro_ST-RAE": 0.7771970661494263}
+{"epoch": 19, "train_loss": 0.23342347540547154, "CYP1A2_pIC50_direct_inhibition": {"MAE": 0.8014720759962559, "R2": 0.09138446131851596, "ST-RAE": 1.0103439915551293, "n": 210}, "CYP2C9_pIC50_direct_inhibition": {"MAE": 0.47728792126285186, "R2": 0.4346891592968499, "ST-RAE": 0.5891985199623434, "n": 209}, "CYP2D6_pIC50_direct_inhibition": {"MAE": 0.6750874574531673, "R2": 0.11235107337540662, "ST-RAE": 1.0157853469329317, "n": 230}, "CYP3A4_pIC50_direct_inhibition": {"MAE": 0.5796133617632343, "R2": 0.5385711127613824, "ST-RAE": 0.5737293045605751, "n": 337}, "macro_ST-RAE": 0.797264290752745}
+{"epoch": 20, "train_loss": 0.2160077720930014, "CYP1A2_pIC50_direct_inhibition": {"MAE": 0.7828050449854683, "R2": 0.10489896635378781, "ST-RAE": 0.9848406175925454, "n": 210}, "CYP2C9_pIC50_direct_inhibition": {"MAE": 0.460121714859642, "R2": 0.489739772158293, "ST-RAE": 0.5594396728844313, "n": 209}, "CYP2D6_pIC50_direct_inhibition": {"MAE": 0.6829917953160521, "R2": 0.07937804864699027, "ST-RAE": 1.041022437391701, "n": 230}, "CYP3A4_pIC50_direct_inhibition": {"MAE": 0.5768607259230809, "R2": 0.5418458316866588, "ST-RAE": 0.5651131209126851, "n": 337}, "macro_ST-RAE": 0.7876039621953407}
+Best epoch: 6
+Validation completed. Test evaluation skipped.
+=================================
+TRAINING CONFIGURATION
+Model: atom_jepa
+Task: regression
+Overrides: readout=linear model.freeze_encoder=false model.encoder_lr=3e-6 train.epochs=20 train.batch_size=8
+=================================
+
+------------------------------------------------------------
+Sender: LSF System <lsfadmin@hpc.dtu.dk>
+Subject: Job 30219204: <cyp_finetune> in cluster <dcc> Done
+
+Job <cyp_finetune> was submitted from host <hpclogin1> by user <s262983> in cluster <dcc> at Sun Nov 22 11:11:00 2026
+Job was executed on host(s) <4*n-62-20-11>, in queue <gpuv100>, as user <s262983> in cluster <dcc> at Sun Nov 22 11:11:01 2026
+</zhome/e5/5/233066> was used as the home directory.
+</zhome/e5/5/233066/02456-cyp-inhibition/02456-cyp-inhibition-G64-main> was used as the working directory.
+Started at Sun Nov 22 11:11:01 2026
+Terminated at Sun Nov 22 12:36:14 2026
+Results reported at Sun Nov 22 12:36:14 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -q gpuv100
+#BSUB -J cyp_finetune
+#BSUB -n 4
+#BSUB -R "span[hosts=1]"
+#BSUB -R "rusage[mem=8GB]"
+#BSUB -gpu "num=1:mode=exclusive_process"
+#BSUB -W 04:00
+#BSUB -o outputs/cyp_%J.out
+#BSUB -e outputs/cyp_%J.err
+set -euo pipefail
+
+# Choose the model and task at submission (LSF only passes variables given with -env):
+#   bsub -env "MODEL=morgan_mlp, TASK=classification" < finetune.sh
+# MODEL: atom_jepa | morgan_mlp | rdkit_mlp | morgan_rdkit_mlp | morgan_rdkit_lgbm (see conf/model/)
+# TASK: regression | classification
+# OVERRIDES: extra Hydra overrides separated by spaces, e.g. OVERRIDES="train.epochs=50"
+MODEL="${MODEL:-atom_jepa}"
+TASK="${TASK:-regression}"
+OVERRIDES="${OVERRIDES:-}"
+
+# Submit from the starter directory. Set up this venv BEFORE submitting.
+cd "${LS_SUBCWD:?Submit using bsub from the starter directory}"
+source "${CYP_VENV:-$PWD/.venv}/bin/activate"
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+# Keep Hugging Face cache consistent with the pre-download command in README.
+export HF_HOME="${HF_HOME:-$PWD/.hf_cache}"
+[[ -f "conf/model/$MODEL.yaml" ]] || { echo "Unknown MODEL=$MODEL" >&2; exit 2; }
+case "$TASK" in regression|classification) ;; *) echo "Invalid TASK=$TASK" >&2; exit 2;; esac
+nvidia-smi
+python -c 'import torch; assert torch.cuda.is_available(), "CUDA-enabled PyTorch/GPU required"; print(torch.__version__, torch.version.cuda)'
+
+# Data must be prepared first with: bsub < prepare_data.sh
+for f in train val test; do
+    [[ -f "data/$TASK/$f.csv" ]] || { echo "Missing data/$TASK/$f.csv; run prepare_data.sh first" >&2; exit 2; }
+done
+# Results go to runs/<task>/<model>/<timestamp>/ (set in conf/config.yaml).
+python -u finetune.py model="$MODEL" task="$TASK" seed=42 device=cuda $OVERRIDES
+
+echo "================================="
+echo "TRAINING CONFIGURATION"
+echo "Model: $MODEL"
+echo "Task: $TASK"
+echo "Overrides: $OVERRIDES"
+echo "================================="
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   6528.00 sec.
+    Max Memory :                                 1386 MB
+    Average Memory :                             1325.67 MB
+    Total Requested Memory :                     32768.00 MB
+    Delta Memory :                               31382.00 MB
+    Max Swap :                                   -
+    Max Processes :                              4
+    Max Threads :                                13
+    Run time :                                   5113 sec.
+    Turnaround time :                            5114 sec.
+
+The output (if any) is above this job summary.
+
+
+
+PS:
+
+Read file <outputs/cyp_30219204.err> for stderr output of this job.
+

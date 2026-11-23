@@ -1,0 +1,116 @@
+Fri Nov 20 12:55:26 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.196.07             Driver Version: 580.196.07     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla V100-SXM2-32GB           On  |   00000000:15:00.0 Off |                    0 |
+| N/A   33C    P0             40W /  300W |       0MiB /  32768MiB |      0%   E. Process |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+2.6.0+cu124 12.4
+[2026-11-20 12:55:48,143][httpx2][INFO] - HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+[2026-11-20 12:55:48,268][httpx2][INFO] - HTTP Request: HEAD https://huggingface.co/atom-jepa/atom-jepa/resolve/main/molecules/config.json "HTTP/1.1 307 Temporary Redirect"
+[2026-11-20 12:55:48,268][huggingface_hub.utils._http][WARNING] - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-11-20 12:55:48,285][httpx2][INFO] - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/atom-jepa/atom-jepa/bf14d025fc864d689dbad1ac9c55b8b7054af11e/molecules%2Fconfig.json?%2Fatom-jepa%2Fatom-jepa%2Fresolve%2Fmain%2Fmolecules%2Fconfig.json=&etag=%226cb64adb26de2e2cb428cebafd2d190e5456b443%22 "HTTP/1.1 200 OK"
+[2026-11-20 12:55:48,325][httpx2][INFO] - HTTP Request: GET https://huggingface.co/api/resolve-cache/models/atom-jepa/atom-jepa/bf14d025fc864d689dbad1ac9c55b8b7054af11e/molecules%2Fconfig.json?%2Fatom-jepa%2Fatom-jepa%2Fresolve%2Fmain%2Fmolecules%2Fconfig.json=&etag=%226cb64adb26de2e2cb428cebafd2d190e5456b443%22 "HTTP/1.1 200 OK"
+[2026-11-20 12:55:48,460][httpx2][INFO] - HTTP Request: HEAD https://huggingface.co/atom-jepa/atom-jepa/resolve/main/molecules/model.safetensors "HTTP/1.1 302 Found"
+[2026-11-20 12:55:48,677][httpx2][INFO] - HTTP Request: GET https://huggingface.co/api/models/atom-jepa/atom-jepa/xet-read-token/bf14d025fc864d689dbad1ac9c55b8b7054af11e "HTTP/1.1 200 OK"
+[atom-jepa] molecules: device=cuda, precision=fp32, cuequivariance=off, compile=off
+  we recommend compile=True for larger jobs
+{"epoch": 1, "train_loss": 0.998425853658664, "CYP1A2_pIC50_direct_inhibition": {"MAE": 0.7789080921772078, "R2": 0.027931319084655737, "ST-RAE": 0.9413053729011187, "n": 210}, "CYP2C9_pIC50_direct_inhibition": {"MAE": 0.5913656823979614, "R2": 0.18999071240290577, "ST-RAE": 0.8250755808620003, "n": 209}, "CYP2D6_pIC50_direct_inhibition": {"MAE": 0.7660063455502336, "R2": -0.1667725951437642, "ST-RAE": 1.1998955868425305, "n": 230}, "CYP3A4_pIC50_direct_inhibition": {"MAE": 0.7847779213067204, "R2": 0.20800661781022145, "ST-RAE": 0.7800477512629279, "n": 337}, "macro_ST-RAE": 0.9365810729671444}
+{"epoch": 2, "train_loss": 0.9060051461011723, "CYP1A2_pIC50_direct_inhibition": {"MAE": 0.8381415551562035, "R2": -0.11610111339034246, "ST-RAE": 1.0330435589910771, "n": 210}, "CYP2C9_pIC50_direct_inhibition": {"MAE": 0.60812947657883, "R2": 0.12155195116561013, "ST-RAE": 0.8124994645501012, "n": 209}, "CYP2D6_pIC50_direct_inhibition": {"MAE": 0.6740340758529341, "R2": 0.0030312129168199586, "ST-RAE": 1.0093324526955216, "n": 230}, "CYP3A4_pIC50_direct_inhibition": {"MAE": 0.7922874756768484, "R2": 0.10032118641318011, "ST-RAE": 0.7576962639477322, "n": 337}, "macro_ST-RAE": 0.9031429350461081}
+Best epoch: 2
+Validation completed. Test evaluation skipped.
+
+------------------------------------------------------------
+Sender: LSF System <lsfadmin@hpc.dtu.dk>
+Subject: Job 30131383: <cyp_finetune> in cluster <dcc> Done
+
+Job <cyp_finetune> was submitted from host <hpclogin1> by user <s262983> in cluster <dcc> at Fri Nov 20 12:52:51 2026
+Job was executed on host(s) <4*n-62-20-10>, in queue <gpuv100>, as user <s262983> in cluster <dcc> at Fri Nov 20 12:55:25 2026
+</zhome/e5/5/233066> was used as the home directory.
+</zhome/e5/5/233066/02456-cyp-inhibition/02456-cyp-inhibition-G64-main> was used as the working directory.
+Started at Fri Nov 20 12:55:25 2026
+Terminated at Fri Nov 20 13:01:13 2026
+Results reported at Fri Nov 20 13:01:13 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -q gpuv100
+#BSUB -J cyp_finetune
+#BSUB -n 4
+#BSUB -R "span[hosts=1]"
+#BSUB -R "rusage[mem=8GB]"
+#BSUB -gpu "num=1:mode=exclusive_process"
+#BSUB -W 04:00
+#BSUB -o outputs/cyp_%J.out
+#BSUB -e outputs/cyp_%J.err
+set -euo pipefail
+
+# Choose the model and task at submission (LSF only passes variables given with -env):
+#   bsub -env "MODEL=morgan_mlp, TASK=classification" < finetune.sh
+# MODEL: atom_jepa | morgan_mlp | rdkit_mlp | morgan_rdkit_mlp | morgan_rdkit_lgbm (see conf/model/)
+# TASK: regression | classification
+# OVERRIDES: extra Hydra overrides separated by spaces, e.g. OVERRIDES="train.epochs=50"
+MODEL="${MODEL:-atom_jepa}"
+TASK="${TASK:-regression}"
+OVERRIDES="${OVERRIDES:-}"
+
+# Submit from the starter directory. Set up this venv BEFORE submitting.
+cd "${LS_SUBCWD:?Submit using bsub from the starter directory}"
+source "${CYP_VENV:-$PWD/.venv}/bin/activate"
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+# Keep Hugging Face cache consistent with the pre-download command in README.
+export HF_HOME="${HF_HOME:-$PWD/.hf_cache}"
+[[ -f "conf/model/$MODEL.yaml" ]] || { echo "Unknown MODEL=$MODEL" >&2; exit 2; }
+case "$TASK" in regression|classification) ;; *) echo "Invalid TASK=$TASK" >&2; exit 2;; esac
+nvidia-smi
+python -c 'import torch; assert torch.cuda.is_available(), "CUDA-enabled PyTorch/GPU required"; print(torch.__version__, torch.version.cuda)'
+
+# Data must be prepared first with: bsub < prepare_data.sh
+for f in train val test; do
+    [[ -f "data/$TASK/$f.csv" ]] || { echo "Missing data/$TASK/$f.csv; run prepare_data.sh first" >&2; exit 2; }
+done
+# Results go to runs/<task>/<model>/<timestamp>/ (set in conf/config.yaml).
+python -u finetune.py model="$MODEL" task="$TASK" seed=42 device=cuda $OVERRIDES
+
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   483.00 sec.
+    Max Memory :                                 1177 MB
+    Average Memory :                             951.50 MB
+    Total Requested Memory :                     32768.00 MB
+    Delta Memory :                               31591.00 MB
+    Max Swap :                                   -
+    Max Processes :                              4
+    Max Threads :                                17
+    Run time :                                   348 sec.
+    Turnaround time :                            502 sec.
+
+The output (if any) is above this job summary.
+
+
+
+PS:
+
+Read file <outputs/cyp_30131383.err> for stderr output of this job.
+
