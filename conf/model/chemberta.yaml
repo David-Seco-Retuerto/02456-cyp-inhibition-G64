@@ -1,0 +1,22 @@
+# @package _global_
+# Pretrained Atom-JEPA encoder + readout head, fine-tuned end to end.
+defaults:
+  - override /readout: mlp
+
+model:
+  name: chemberta
+  type: chemberta
+  checkpoint: DeepChem/ChemBERTa-77M-MLM
+  revision: ed8a5374f2024ec8da53760af91a33fb8f6a15ff
+  freeze_encoder: true
+  cache_embeddings: true
+  embedding_batch_size: 128
+  max_length: 512
+  encoder_lr: 1.0e-5
+  readout_lr: 1.0e-3
+
+train:
+  epochs: 20
+  batch_size: 32
+  weight_decay: 1.0e-4
+  grad_clip: 1.0
