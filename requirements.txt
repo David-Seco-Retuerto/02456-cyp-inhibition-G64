@@ -9,3 +9,6 @@ rdkit>=2025.3.1
 hydra-core==1.3.2
 descriptastorus==2.8.0
 lightgbm==4.6.0
+# Additional dependency added for chembeta
+transformers==4.57.1
+
