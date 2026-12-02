@@ -1,0 +1,26 @@
+task: classification
+data: data
+seed: 37
+device: cuda
+evaluate_test: false
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: chemberta
+  type: chemberta
+  checkpoint: DeepChem/ChemBERTa-77M-MLM
+  revision: ed8a5374f2024ec8da53760af91a33fb8f6a15ff
+  freeze_encoder: false
+  cache_embeddings: true
+  embedding_batch_size: 128
+  max_length: 512
+  encoder_lr: 1.0e-05
+  readout_lr: 0.001
+train:
+  epochs: 20
+  batch_size: 8
+  weight_decay: 0.001
+  grad_clip: 1.0

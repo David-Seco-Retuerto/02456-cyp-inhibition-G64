@@ -1,0 +1,10 @@
+- model=chemberta
+- task=classification
+- seed=2027
+- device=cuda
+- train.epochs=20
+- train.batch_size=8
+- evaluate_test=false
+- readout=mlp
+- model.freeze_encoder=false
+- train.weight_decay=1e-3

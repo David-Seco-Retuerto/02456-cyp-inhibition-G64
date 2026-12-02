@@ -1,0 +1,9 @@
+- model=chemberta
+- task=regression
+- seed=251
+- device=cuda
+- train.epochs=20
+- train.batch_size=8
+- evaluate_test=false
+- readout=linear
+- model.freeze_encoder=false
