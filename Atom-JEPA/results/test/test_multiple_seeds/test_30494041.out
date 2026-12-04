@@ -1,0 +1,130 @@
+Checkpoint: runs/regression/atom_jepa/2026-11-25_09-45-46/best.pt
+Mon Nov 30 20:49:22 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.196.07             Driver Version: 580.196.07     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla V100-PCIE-16GB           On  |   00000000:AF:00.0 Off |                    0 |
+| N/A   64C    P0             56W /  250W |       0MiB /  16384MiB |      0%   E. Process |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+Task: regression
+Seed: 101
+Best epoch: 20
+Checkpoint: runs/regression/atom_jepa/2026-11-25_09-45-46/best.pt
+[atom-jepa] molecules: device=cuda, precision=fp32, cuequivariance=off, compile=off
+  we recommend compile=True for larger jobs
+
+TEST RESULTS
+{
+  "CYP1A2_pIC50_direct_inhibition": {
+    "MAE": 0.6169340032468188,
+    "R2": 0.22583832396443837,
+    "ST-RAE": 0.7943183606817177,
+    "n": 229
+  },
+  "CYP2C9_pIC50_direct_inhibition": {
+    "MAE": 0.498658554590189,
+    "R2": 0.2602021994071967,
+    "ST-RAE": 0.7639029532400906,
+    "n": 199
+  },
+  "CYP2D6_pIC50_direct_inhibition": {
+    "MAE": 0.634260696878292,
+    "R2": 0.04594336453128123,
+    "ST-RAE": 0.9862467198709971,
+    "n": 222
+  },
+  "CYP3A4_pIC50_direct_inhibition": {
+    "MAE": 0.6749801774076988,
+    "R2": 0.4413628323737543,
+    "ST-RAE": 0.6044084713659336,
+    "n": 374
+  },
+  "macro_ST-RAE": 0.7872191262896847
+}
+
+Test evaluation completed.
+Results saved in: runs/regression/atom_jepa/2026-11-25_09-45-46
+
+------------------------------------------------------------
+Sender: LSF System <lsfadmin@hpc.dtu.dk>
+Subject: Job 30494041: <cyp_test> in cluster <dcc> Done
+
+Job <cyp_test> was submitted from host <hpclogin1> by user <s262983> in cluster <dcc> at Mon Nov 30 20:47:06 2026
+Job was executed on host(s) <4*n-62-20-3>, in queue <gpuv100>, as user <s262983> in cluster <dcc> at Mon Nov 30 20:49:20 2026
+</zhome/e5/5/233066> was used as the home directory.
+</zhome/e5/5/233066/02456-cyp-inhibition/02456-cyp-inhibition-G64-main> was used as the working directory.
+Started at Mon Nov 30 20:49:20 2026
+Terminated at Mon Nov 30 20:50:00 2026
+Results reported at Mon Nov 30 20:50:00 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -q gpuv100
+#BSUB -J cyp_test
+#BSUB -n 4
+#BSUB -R "span[hosts=1]"
+#BSUB -R "rusage[mem=8GB]"
+#BSUB -gpu "num=1:mode=exclusive_process"
+#BSUB -W 01:00
+#BSUB -o outputs/test_%J.out
+#BSUB -e outputs/test_%J.err
+
+set -euo pipefail
+
+cd "${LS_SUBCWD:?}"
+source .venv/bin/activate
+
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+export HF_HOME="${HF_HOME:-$PWD/.hf_cache}"
+
+CHECKPOINT="${CHECKPOINT:?Checkpoint not specified}"
+
+echo "Checkpoint: $CHECKPOINT"
+
+nvidia-smi
+
+python -u test.py \
+    --checkpoint "$CHECKPOINT" \
+    --device cuda
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   36.00 sec.
+    Max Memory :                                 550 MB
+    Average Memory :                             550.00 MB
+    Total Requested Memory :                     32768.00 MB
+    Delta Memory :                               32218.00 MB
+    Max Swap :                                   -
+    Max Processes :                              4
+    Max Threads :                                6
+    Run time :                                   40 sec.
+    Turnaround time :                            174 sec.
+
+The output (if any) is above this job summary.
+
+
+
+PS:
+
+Read file <outputs/test_30494041.err> for stderr output of this job.
+

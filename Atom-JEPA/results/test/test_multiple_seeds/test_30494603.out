@@ -1,0 +1,120 @@
+Checkpoint: runs/classification/atom_jepa/2026-11-25_12-34-30/best.pt
+Mon Nov 30 21:42:06 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.196.07             Driver Version: 580.196.07     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla V100-PCIE-32GB           On  |   00000000:D8:00.0 Off |                    0 |
+| N/A   45C    P0             44W /  250W |       0MiB /  32768MiB |      0%   E. Process |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+Task: classification
+Seed: 251
+Best epoch: 17
+Checkpoint: runs/classification/atom_jepa/2026-11-25_12-34-30/best.pt
+[atom-jepa] molecules: device=cuda, precision=fp32, cuequivariance=off, compile=off
+  we recommend compile=True for larger jobs
+
+TEST RESULTS
+{
+  "CYP2D6_is_TDI": {
+    "MCC": 0.011438337444094908,
+    "AUROC": 0.5311004784688995,
+    "AP": 0.2871603380441752,
+    "n": 222,
+    "positive_fraction": 0.25675675675675674
+  },
+  "CYP3A4_is_TDI": {
+    "MCC": 0.28010432930459317,
+    "AUROC": 0.741097878000121,
+    "AP": 0.420645211828817,
+    "n": 536,
+    "positive_fraction": 0.22201492537313433
+  },
+  "macro_MCC": 0.14577133337434403
+}
+
+Test evaluation completed.
+Results saved in: runs/classification/atom_jepa/2026-11-25_12-34-30
+
+------------------------------------------------------------
+Sender: LSF System <lsfadmin@hpc.dtu.dk>
+Subject: Job 30494603: <cyp_test> in cluster <dcc> Done
+
+Job <cyp_test> was submitted from host <hpclogin1> by user <s262983> in cluster <dcc> at Mon Nov 30 21:26:31 2026
+Job was executed on host(s) <4*n-62-11-13>, in queue <gpuv100>, as user <s262983> in cluster <dcc> at Mon Nov 30 21:42:04 2026
+</zhome/e5/5/233066> was used as the home directory.
+</zhome/e5/5/233066/02456-cyp-inhibition/02456-cyp-inhibition-G64-main> was used as the working directory.
+Started at Mon Nov 30 21:42:04 2026
+Terminated at Mon Nov 30 21:42:31 2026
+Results reported at Mon Nov 30 21:42:31 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -q gpuv100
+#BSUB -J cyp_test
+#BSUB -n 4
+#BSUB -R "span[hosts=1]"
+#BSUB -R "rusage[mem=8GB]"
+#BSUB -gpu "num=1:mode=exclusive_process"
+#BSUB -W 01:00
+#BSUB -o outputs/test_%J.out
+#BSUB -e outputs/test_%J.err
+
+set -euo pipefail
+
+cd "${LS_SUBCWD:?}"
+source .venv/bin/activate
+
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+export HF_HOME="${HF_HOME:-$PWD/.hf_cache}"
+
+CHECKPOINT="${CHECKPOINT:?Checkpoint not specified}"
+
+echo "Checkpoint: $CHECKPOINT"
+
+nvidia-smi
+
+python -u test.py \
+    --checkpoint "$CHECKPOINT" \
+    --device cuda
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   27.00 sec.
+    Max Memory :                                 1054 MB
+    Average Memory :                             1054.00 MB
+    Total Requested Memory :                     32768.00 MB
+    Delta Memory :                               31714.00 MB
+    Max Swap :                                   -
+    Max Processes :                              4
+    Max Threads :                                12
+    Run time :                                   27 sec.
+    Turnaround time :                            960 sec.
+
+The output (if any) is above this job summary.
+
+
+
+PS:
+
+Read file <outputs/test_30494603.err> for stderr output of this job.
+

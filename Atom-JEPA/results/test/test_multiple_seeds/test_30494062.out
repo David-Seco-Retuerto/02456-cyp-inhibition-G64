@@ -1,0 +1,71 @@
+
+------------------------------------------------------------
+Sender: LSF System <lsfadmin@hpc.dtu.dk>
+Subject: Job 30494062: <cyp_test> in cluster <dcc> Exited
+
+Job <cyp_test> was submitted from host <hpclogin1> by user <s262983> in cluster <dcc> at Mon Nov 30 20:50:41 2026
+Job was executed on host(s) <4*n-62-20-3>, in queue <gpuv100>, as user <s262983> in cluster <dcc> at Mon Nov 30 20:54:49 2026
+</zhome/e5/5/233066> was used as the home directory.
+</zhome/e5/5/233066/02456-cyp-inhibition/02456-cyp-inhibition-G64-main> was used as the working directory.
+Started at Mon Nov 30 20:54:49 2026
+Terminated at Mon Nov 30 20:55:20 2026
+Results reported at Mon Nov 30 20:55:20 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -q gpuv100
+#BSUB -J cyp_test
+#BSUB -n 4
+#BSUB -R "span[hosts=1]"
+#BSUB -R "rusage[mem=8GB]"
+#BSUB -gpu "num=1:mode=exclusive_process"
+#BSUB -W 01:00
+#BSUB -o outputs/test_%J.out
+#BSUB -e outputs/test_%J.err
+
+set -euo pipefail
+
+cd "${LS_SUBCWD:?}"
+source .venv/bin/activate
+
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+export HF_HOME="${HF_HOME:-$PWD/.hf_cache}"
+
+CHECKPOINT="${CHECKPOINT:?Checkpoint not specified}"
+
+echo "Checkpoint: $CHECKPOINT"
+
+nvidia-smi
+
+python -u test.py \
+    --checkpoint "$CHECKPOINT" \
+    --device cuda
+------------------------------------------------------------
+
+Exited with exit code 1.
+
+Resource usage summary:
+
+    CPU time :                                   26.00 sec.
+    Max Memory :                                 1055 MB
+    Average Memory :                             844.67 MB
+    Total Requested Memory :                     32768.00 MB
+    Delta Memory :                               31713.00 MB
+    Max Swap :                                   -
+    Max Processes :                              4
+    Max Threads :                                10
+    Run time :                                   31 sec.
+    Turnaround time :                            279 sec.
+
+The output (if any) is above this job summary.
+
+
+
+PS:
+
+Read file <outputs/test_30494062.err> for stderr output of this job.
+
