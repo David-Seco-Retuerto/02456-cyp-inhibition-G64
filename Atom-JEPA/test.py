@@ -22,11 +22,7 @@ checkpoint = Path(args.checkpoint)
 out = checkpoint.parent
 
 # Load the best validation checkpoint
-saved = torch.load(
-    checkpoint,
-    map_location="cpu",
-    weights_only=True
-)
+saved = torch.load(checkpoint, map_location="cpu", weights_only=True)
 
 cfg = OmegaConf.create(saved["config"])
 cfg.device = args.device
@@ -40,19 +36,14 @@ print("Seed:", cfg.seed)
 print("Best epoch:", saved["epoch"])
 print("Checkpoint:", checkpoint)
 
-
 # Make sure the data splits have not changed since training
-metadata = json.loads(
-    (out / "config.json").read_text()
-)
+metadata = json.loads((out / "config.json").read_text())
 
 for split in ["train", "val", "test"]:
 
     path = data / task / f"{split}.csv"
 
-    current_hash = hashlib.sha256(
-        path.read_bytes()
-    ).hexdigest()
+    current_hash = hashlib.sha256(path.read_bytes()).hexdigest()
 
     if current_hash != metadata["split_sha256"][split]:
         raise ValueError(f"{split} split has changed")
@@ -62,14 +53,9 @@ train_all = pd.read_csv(data / task / "train.csv")
 val_all = pd.read_csv(data / task / "val.csv")
 test = pd.read_csv(data / task / "test.csv")
 
-train = train_all[
-    train_all[targets].notna().any(axis=1)
-].copy()
+train = train_all[train_all[targets].notna().any(axis=1)].copy()
 
-frame = pd.concat(
-    [train_all, val_all],
-    ignore_index=True
-)
+frame = pd.concat([train_all, val_all],ignore_index=True)
 
 if not len(test):
     raise ValueError("Empty test set")
@@ -98,46 +84,22 @@ std = saved["std"].to(model.device)
 model.eval()
 
 
-test_loader = model.loader(
-    test,
-    targets,
-    cfg.train.batch_size,
-    shuffle=False
-)
-
+test_loader = model.loader(test, targets, cfg.train.batch_size, shuffle=False)
 
 # Evaluate without retraining the model
 with torch.no_grad():
 
-    predictions = predict(
-        model,
-        test_loader,
-        task,
-        mean,
-        std
-    )
+    predictions = predict(model, test_loader, task, mean, std )
 
-
-test_scores = metrics(
-    test,
-    predictions,
-    targets,
-    task
-)
-
+test_scores = metrics( test, predictions, targets, task)
 
 # Save metrics and predictions in the original run folder
-(out / "test_metrics.json").write_text(
-    json.dumps(test_scores, indent=2)
-)
+(out / "test_metrics.json").write_text( json.dumps(test_scores, indent=2))
 
 output = test[["SMILES", "Molecule_Name"]].copy()
 output[targets] = predictions
 
-output.to_csv(
-    out / "test_predictions.csv",
-    index=False
-)
+output.to_csv(out / "test_predictions.csv", index=False)
 
 print("\nTEST RESULTS")
 print(json.dumps(test_scores, indent=2))
