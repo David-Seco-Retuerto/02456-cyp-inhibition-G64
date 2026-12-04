@@ -11,8 +11,6 @@ from finetune import predict, metrics
 from models import MODELS
 from prepare_data import REG, CLS
 
-
-# INPUT ARGUMENTS
 parser = argparse.ArgumentParser()
 
 parser.add_argument("--checkpoint", required=True)
@@ -23,8 +21,7 @@ args = parser.parse_args()
 checkpoint = Path(args.checkpoint)
 out = checkpoint.parent
 
-
-# LOAD SAVED CHECKPOINT
+# Load the best validation checkpoint
 saved = torch.load(
     checkpoint,
     map_location="cpu",
@@ -44,7 +41,7 @@ print("Best epoch:", saved["epoch"])
 print("Checkpoint:", checkpoint)
 
 
-# VERIFY ORIGINAL DATA SPLITS
+# Make sure the data splits have not changed since training
 metadata = json.loads(
     (out / "config.json").read_text()
 )
@@ -61,7 +58,6 @@ for split in ["train", "val", "test"]:
         raise ValueError(f"{split} split has changed")
 
 
-# LOAD DATA
 train_all = pd.read_csv(data / task / "train.csv")
 val_all = pd.read_csv(data / task / "val.csv")
 test = pd.read_csv(data / task / "test.csv")
@@ -82,7 +78,7 @@ if set(frame.canonical_smiles) & set(test.canonical_smiles):
     raise ValueError("Molecule leakage into test set")
 
 
-# RECONSTRUCT MODEL ARCHITECTURE
+# Rebuild the model using the saved configuration
 model = MODELS[cfg.model.type](
     cfg.model,
     cfg.readout,
@@ -94,8 +90,6 @@ model = MODELS[cfg.model.type](
 # Restore preprocessing using the original training split
 model.fit_preprocessing(train)
 
-
-# RESTORE TRAINED WEIGHTS
 model.load_state_dict(saved["model"])
 
 mean = saved["mean"].to(model.device)
@@ -104,7 +98,6 @@ std = saved["std"].to(model.device)
 model.eval()
 
 
-# CREATE TEST DATALOADER
 test_loader = model.loader(
     test,
     targets,
@@ -113,7 +106,7 @@ test_loader = model.loader(
 )
 
 
-# TEST INFERENCE ONLY
+# Evaluate without retraining the model
 with torch.no_grad():
 
     predictions = predict(
@@ -125,7 +118,6 @@ with torch.no_grad():
     )
 
 
-# CALCULATE TEST METRICS
 test_scores = metrics(
     test,
     predictions,
@@ -134,7 +126,7 @@ test_scores = metrics(
 )
 
 
-# SAVE TEST RESULTS
+# Save metrics and predictions in the original run folder
 (out / "test_metrics.json").write_text(
     json.dumps(test_scores, indent=2)
 )
@@ -147,8 +139,6 @@ output.to_csv(
     index=False
 )
 
-
-# DISPLAY RESULTS
 print("\nTEST RESULTS")
 print(json.dumps(test_scores, indent=2))
 
