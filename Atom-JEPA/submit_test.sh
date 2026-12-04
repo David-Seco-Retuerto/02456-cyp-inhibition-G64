@@ -11,6 +11,7 @@
 
 set -euo pipefail
 
+# Activate the project environment
 cd "${LS_SUBCWD:?}"
 source .venv/bin/activate
 
@@ -24,6 +25,7 @@ echo "Checkpoint: $CHECKPOINT"
 
 nvidia-smi
 
+# Evaluate the saved checkpoint
 python -u test.py \
     --checkpoint "$CHECKPOINT" \
     --device cuda
